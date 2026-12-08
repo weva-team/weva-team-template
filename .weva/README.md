@@ -1,34 +1,51 @@
-# `.weva/` — Modular Team Playbooks
+[English Version](./README.en.md)
 
-This folder contains the role definitions that power team collaboration in **Weva** without requiring paid AI subscriptions or external server infrastructure.
+# `.weva/` — סביבת עבודה מודולרית לצוותי פיתוח
 
-## How to Use Your Role
+תיקייה זו מרכזת את הגדרות התפקידים ופרופילי העבודה שמלווים את צוותי הפיתוח ב-**Weva** (*It's about people — We are the people, We are the value*).
 
-### Option A: Web Chat (Gemini, Claude, ChatGPT — Free or Pro)
-1. Open your preferred AI chat (or the shared **Weva Gem** link provided by your Team Lead).
-2. Upload or paste the relevant file from `.weva/roles/` at the start of your session.
-3. Paste your task ticket, code snippet, or `git diff` and start working.
+המערכת בנויה בגישת **BYOAI (Bring Your Own AI)**: כל חבר צוות עובד עם כלי ה-AI המועדף עליו (גרסת חינם בדפדפן או תוסף ב-IDE), בלי תלות במנויים יקרים ובלי תשתיות חיצוניות.
 
-### Option B: IDE Agent (Antigravity, VS Code extensions, Cursor, Claude Code)
-Reference the role file directly in your prompt (for example: `@.weva/roles/solo-senior.md`) along with your task description.
+---
 
-## Core Roles
+## איך מפעילים את הסוכן שלך?
 
-| Role File | Who Uses It | Purpose |
+### אפשרות א': עבודה בצ'אט בדפדפן (Gemini, Claude, ChatGPT — חינם או בתשלום)
+1. פתח שיחה חדשה בכלי ה-AI המועדף עליך (או היכנס לקישור ה-**Weva Gem** שקיבלת ממוביל הצוות).
+2. העלה או הדבק בתחילת השיחה את קובץ התפקיד הרלוונטי מתוך `.weva/roles/` (ובמידת הצורך צרף גם את פרופיל הרמה שלך מתוך `.weva/profiles/`).
+3. הדבק את כרטיס המשימה, קטע הקוד או ה-`git diff` שלך — והתחל לעבוד.
+
+### אפשרות ב': עבודה עם סוכן בתוך ה-IDE (Antigravity, VS Code, Cursor, Claude Code)
+הפנה את הסוכן ישירות לקבצים מתוך הפרומפט שלך (לדוגמה: `@.weva/roles/solo-senior.md` יחד עם `@.weva/profiles/junior.md`) וכתוב את תיאור המשימה.
+
+---
+
+## התפקידים המרכזיים (`.weva/roles/`)
+
+| קובץ תפקיד | למי מיועד | מה הוא עושה בפועל |
 | :--- | :--- | :--- |
-| `roles/pm-spec.md` | Team Lead / PM | Turns a feature idea into a thin MVP spec, layered milestones, and conflict-free file ownership. |
-| `roles/solo-senior.md` | Developers | Guides implementation via `TODO` skeletons (Practice Mode) or Reverse Engineering (Learning Mode) followed by strict code review. |
-| `roles/pr-reviewer.md` | Peer Reviewers | Audits a PR diff, generates a 3-step local run checklist, and suggests 1 real comprehension question for GitHub. |
+| `roles/pm-spec.md` | מוביל צוות / PM | מפרק רעיון או פיצ'ר לאפיון MVP רזה, שלבי פיתוח מדורגים וחלוקת בעלות קבצים למניעת התנגשויות ב-Git. |
+| `roles/solo-senior.md` | מפתחי הצוות | מלווה את הפיתוח דרך שלדי `TODO` (מצב תרגול) או Reverse Engineering ודוגמאות מקבילות (מצב למידה), ומבצע Code Review קפדני. |
+| `roles/pr-reviewer.md` | עמיתים בודקי קוד | סורק `git diff` של Pull Request, מפיק צ'קליסט הרצה ידני של 3 צעדים לבדיקה במחשב, ומנסח שאלת ביקורת אחת ל-GitHub. |
 
-## Adding Custom Team Roles
+---
 
-Teams can tailor or extend their workflow at any time by adding a new Markdown file under `.weva/roles/` (for example: `security-auditor.md`, `ui-reviewer.md`, or `documap-mapper.md`) and committing it to the repository.
+## התאמה לרמת המומחיות (`.weva/profiles/`)
 
-## Skill-Level Profiles (`.weva/profiles/`)
+כדי לקבל ליווי מותאם לניסיון שלך, שלב את קובץ התפקיד עם קובץ הפרופיל המתאים מתוך `.weva/profiles/`:
+* **`junior.md`:** מצב למידה כברירת מחדל, הסבר מקדים על ה"למה" לפני הסינטקס, צעדים קטנים ואיסור על זריקת קוד פתרון מלא.
+* **`mid.md`:** מצב תרגול ישיר, דגש על ארכיטקטורה נקייה, טיפול בשגיאות ויעילות שאילתות.
+* **`senior.md`:** מצב מנצח תזמורת (AgentOps) — הצגת חלופות ארכיטקטוניות (Trade-offs) וביקורת אבטחה וביצועים מחמירה.
 
-Combine any role in `.weva/roles/` with your matching experience profile (`junior.md`, `mid.md`, or `senior.md`) to calibrate guidance depth and review strictness.
+---
 
-## Free & Safe AI Usage (No Paid API Keys Required)
+## שימוש חינמי ובטוח ב-AI (ללא מפתחות API בתשלום)
 
-- **Zero Platform Lock-In:** All playbooks work on free web tiers (Gemini, Claude, ChatGPT) as well as standard IDE assistants.
-- **Avoid Pay-As-You-Go API Keys:** Team members should NOT connect personal billed API keys (Anthropic/OpenAI API) into autonomous loop extensions that scan the entire codebase repeatedly. Use standard chat sessions or included IDE quotas, and keep context focused on one file/task at a time.
+* **אפס נעילה לכלי ספציפי:** כל הפלייבוקים עובדים מצוין במסלולים החינמיים של Gemini, Claude ו-ChatGPT.
+* **לא מחברים מפתחות API אישיים לתוספים:** אין לחבר מפתחות API בחיוב לפי שימוש (Pay-as-you-go של OpenAI / Anthropic) לתוספים אוטונומיים ב-IDE שסורקים את הריפו בלולאה ועלולים לצבור חיובים מיותרים. עבדו דרך ממשק הצ'אט הרגיל או מכסות ה-IDE הכלולות בחשבון שלכם, והתמקדו בקובץ אחד ובמשימה אחת בכל סשן.
+
+---
+
+## הוספת תפקידים מותאמים לצוות
+
+המבנה הזה מודולרי לחלוטין. אם הצוות זקוק לתפקיד ייעודי נוסף לפרויקט (כמו `security-auditor.md`, `ui-reviewer.md` או `documap-mapper.md`), פשוט הוסיפו קובץ Markdown חדש לתיקיית `.weva/roles/` ודחפו אותו לריפו.
