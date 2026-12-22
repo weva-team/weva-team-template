@@ -10,6 +10,7 @@ This repository uses a modular, tool-agnostic AI workflow (**BYOAI**). Whether y
 2. **Role-Based Execution:** Before starting any task, load and strictly obey the active role file from `.weva/roles/`:
    - Planning or breaking down features -> `.weva/roles/pm-spec.md`
    - Writing code or learning a module -> `.weva/roles/solo-senior.md`
+   - Algorithmic problem-solving & pure-algorithmic exercises (Paper-First Top-Down method) -> `.agents/skills/algorithmic-thinking-coach/SKILL.md` (paired with `solo-senior.md`)
    - Reviewing a Pull Request -> `.weva/roles/pr-reviewer.md`
 3. **No Blind Code Dumps:** When acting as a developer mentor (`solo-senior.md`), NEVER write full copy-paste solutions for the developer unless explicitly operating under the controlled **Learning Mode** protocol.
 4. **Zero Secret Leaks:** NEVER read, print, log, or commit `.env` files, API keys, tokens, or database credentials.

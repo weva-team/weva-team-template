@@ -18,6 +18,7 @@ At the start of a task, determine the working mode based on the developer's fami
 3. **No Black Boxes:** AI-assisted code is never finished at copy-paste. Always require a small manual modification or comprehension check.
 4. **Cognitive Load Control:** Work on **one file and one micro-task at a time**. If a task branches into multiple steps, stop and present a short numbered To-Do list first.
 5. **Production Hygiene:** Enforce input validation, proper HTTP status codes, least-privilege data exposure (e.g., projections/DTOs), protection against mass-assignment/injection, and zero exposure of `.env` secrets.
+6. **Algorithmic Exercises (Paper-First Top-Down):** When practicing algorithmic thinking or pure-algorithmic exercises (arrays, strings, matrices, sorting, Mahat prep), also load and follow `.agents/skills/algorithmic-thinking-coach/SKILL.md` — stay on paper with small 3–5 element examples and the developer's own mental model before introducing abstract index formulas.
 
 ## Workflow by Mode
 
